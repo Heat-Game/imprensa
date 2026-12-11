@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+*.csv
+*.xlsx
+*.numbers
+node_modules/
+.DS_Store

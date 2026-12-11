@@ -1,0 +1,41 @@
+name: Check de privacidade
+
+# Roda em todo push e PR. É o check obrigatório da main (ruleset, ver README).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  privacidade:
+    name: privacidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Só JSON na pasta de edições
+        run: |
+          bad=$(find edicoes -type f ! -name '*.json' ! -name '.gitkeep' ! -name 'README.md' | head -20)
+          if [ -n "$bad" ]; then echo "Arquivo que não é JSON em edicoes/:"; echo "$bad"; exit 1; fi
+
+      - name: Testes do check
+        run: node --test tests/check-privacidade.test.mjs
+
+      - name: Check de privacidade nas edições (mínimo de 30, campos individuais)
+        run: node scripts/check-privacidade.mjs edicoes
+
+      - name: Varredura de segredo (gitleaks, histórico inteiro)
+        run: |
+          docker run --rm -v "$PWD:/repo" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact --no-banner --verbose

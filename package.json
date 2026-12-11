@@ -1,0 +1,10 @@
+{
+  "name": "imprensa",
+  "private": true,
+  "type": "module",
+  "description": "Contexto público de imprensa do Heat: edições publicadas do Índice Heat, packs, kit e pautas gerais.",
+  "scripts": {
+    "check": "node scripts/check-privacidade.mjs edicoes",
+    "test": "node --test tests/check-privacidade.test.mjs"
+  }
+}

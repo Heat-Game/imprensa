@@ -1,0 +1,6 @@
+# O check de privacidade só vale se o Claude e o Laerte não puderem alterá-lo sozinhos.
+# Exige "Require review from Code Owners" no ruleset da main.
+/.github/        @GabriPalmyro
+/scripts/        @GabriPalmyro
+/tests/          @GabriPalmyro
+/CLAUDE.md       @GabriPalmyro
